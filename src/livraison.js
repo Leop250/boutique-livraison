@@ -3,15 +3,21 @@ export const FRAIS_STANDARD = 4.9
 export const FRAIS_EXPRESS = 9.9
 
 export function calculerFrais (montantPanier, express = false) {
-  const fraisBase = FRAIS_STANDARD
+  // Refuse un montant non numérique ou négatif
   if (typeof montantPanier !== 'number' || montantPanier < 0) {
     throw new Error('Montant du panier invalide')
   }
+
+  // Livraison express : 9,90 €, quel que soit le montant
   if (express) {
     return FRAIS_EXPRESS
   }
-  if (montantPanier > SEUIL_GRATUIT) {
+
+  // Livraison gratuite à partir de 50 € (50 inclus)
+  if (montantPanier >= SEUIL_GRATUIT) {
     return 0
   }
+
+  // Sinon : 4,90 €
   return FRAIS_STANDARD
 }
