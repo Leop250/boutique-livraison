@@ -21,3 +21,7 @@ export function calculerFrais (montantPanier, express = false) {
   // Sinon : 4,90 €
   return FRAIS_STANDARD
 }
+// Retrait en magasin : gratuit
+export function calculerFraisRetrait () {
+  return 0
+}
